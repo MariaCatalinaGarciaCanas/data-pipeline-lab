@@ -55,7 +55,6 @@ logger = logging.getLogger(__name__)
 BASE_URL = "https://api.eia.gov"
 DATA_ROUTE = "/v2/electricity/rto/region-data/data"
 MAX_LENGTH = 5000  # filas maximas por respuesta JSON de EIA
-USER_AGENT = "data-pipeline-lab/0.1 (EIA ingestion client)"
 
 _NAME = re.compile(r"[A-Za-z0-9_\-]+")  # ids de columnas y facets
 _DELTA_SECONDS = re.compile(r"\d{1,9}(?:\.\d+)?")
@@ -470,7 +469,7 @@ class EIAClient:
             base_url=base_url,
             timeout=self._timeouts.to_httpx(),
             follow_redirects=False,
-            headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+            headers={"Accept": "application/json"},
         )
 
     @classmethod
