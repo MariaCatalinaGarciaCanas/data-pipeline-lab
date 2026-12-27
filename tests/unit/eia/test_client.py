@@ -171,7 +171,7 @@ def test_request_shape(route: respx.Route, make_client: MakeClient) -> None:
     assert request.url.scheme == "https"
     assert request.url.host == "api.eia.gov"
     assert request.url.path == "/v2/electricity/rto/region-data/data"
-    assert request.headers["user-agent"].startswith("data-pipeline-lab/")
+    assert request.headers["user-agent"].startswith("python-httpx/")
     assert request.headers["accept"] == "application/json"
     assert "cookie" not in request.headers and "authorization" not in request.headers
 
