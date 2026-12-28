@@ -1,0 +1,15 @@
+# Encender:  docker compose -f airflow/docker-compose.yml up --build
+# Apagar:    Ctrl+C
+services:
+  airflow:
+    build:
+      context: ..
+      dockerfile: airflow/Dockerfile
+    command: standalone
+    ports:
+      - "127.0.0.1:8080:8080"   # solo se puede abrir desde tu computador
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    volumes:
+      - ..:/opt/pipeline
+      - ./dags:/opt/airflow/dags

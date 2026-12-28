@@ -20,3 +20,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
+
+# Archivos locales de Power BI
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix

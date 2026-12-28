@@ -1,0 +1,22 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["demanda_vs_pronostico"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table demanda_vs_pronostico
+ref table DateTableTemplate_ff1cd962-3b83-41d7-b35e-7a6471d8cca4
+ref table LocalDateTable_257ac535-9884-4919-84d8-d2779bd416bb
+ref table LocalDateTable_4d65f8ef-b8f4-4421-b236-3e6bb294fd5c
+
+ref cultureInfo en-GB
+

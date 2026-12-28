@@ -1,0 +1,138 @@
+table demanda_vs_pronostico
+	lineageTag: b0eb15c7-8d82-4e36-8fb6-03992932ecc5
+
+	measure Demand = SUM(demanda_vs_pronostico[demand_mwh])
+		formatString: #,0
+		lineageTag: 85af04c8-b944-575c-a54c-986208167fc0
+
+	measure Forecast = SUM(demanda_vs_pronostico[forecast_mwh])
+		formatString: #,0
+		lineageTag: d5069ed6-0e55-59f4-ad19-16837540ba47
+
+	measure 'Peak Demand' = MAX(demanda_vs_pronostico[demand_mwh])
+		formatString: #,0
+		lineageTag: e0b05e97-a53f-5391-b56b-3aa02f2be4a1
+
+	measure MAPE = AVERAGE(demanda_vs_pronostico[abs_pct_error])
+		formatString: 0.0%
+		lineageTag: 68318ef2-4236-5dab-9b18-47dc0665036e
+
+	measure 'Forecast Bias' = AVERAGE(demanda_vs_pronostico[forecast_error_mwh])
+		formatString: +#,0;-#,0;0
+		lineageTag: ebb8da34-2303-560b-969b-77dec15ee1fe
+
+	measure 'Largest Miss' = MAXX(demanda_vs_pronostico, ABS(demanda_vs_pronostico[forecast_error_mwh]))
+		formatString: #,0
+		lineageTag: 62068571-8800-52b0-99d7-3b8fb861a4c5
+
+	measure 'Hours Off Over 5%' = COUNTROWS(FILTER(demanda_vs_pronostico, demanda_vs_pronostico[abs_pct_error] > 0.05)) + 0
+		formatString: #,0
+		lineageTag: d65b1658-9d45-57c8-90d1-3d57e7820f5b
+
+	measure 'Largest Miss Time' = FORMAT(MAXX(TOPN(1, demanda_vs_pronostico, ABS(demanda_vs_pronostico[forecast_error_mwh]), DESC), demanda_vs_pronostico[period_utc]), "dd MMM, HH:mm", "en-US") & " UTC"
+		lineageTag: f19bd07d-fcbb-5e9f-9da0-aaab07bd12f5
+
+	column period_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 01221a0f-2ec8-4936-b7ea-0fbe41ce1f6c
+		summarizeBy: none
+		sourceColumn: period_utc
+
+		variation Variation
+			isDefault
+			relationship: 45a57dcf-e4b4-4527-9b11-f5b15920baf2
+			defaultHierarchy: LocalDateTable_257ac535-9884-4919-84d8-d2779bd416bb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_utc
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c47e57bb-9924-4303-98df-47763ae4ff6e
+		summarizeBy: none
+		sourceColumn: date_utc
+
+		variation Variation
+			isDefault
+			relationship: 3f5a9f41-63e0-489a-8a85-bea6174c7d0d
+			defaultHierarchy: LocalDateTable_4d65f8ef-b8f4-4421-b236-3e6bb294fd5c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column respondent
+		dataType: string
+		lineageTag: 5c12ccb7-3833-435e-afa6-8e546158b2ad
+		summarizeBy: none
+		sourceColumn: respondent
+
+		annotation SummarizationSetBy = Automatic
+
+	column respondent_name
+		dataType: string
+		lineageTag: f91eb47e-644a-4ae8-b433-8da187515268
+		summarizeBy: none
+		sourceColumn: respondent_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column demand_mwh
+		dataType: double
+		lineageTag: ac81577b-b88b-40db-8955-c5a8a1df36eb
+		summarizeBy: sum
+		sourceColumn: demand_mwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column forecast_mwh
+		dataType: double
+		lineageTag: 6a569b20-c9a8-4165-b279-faa06607a206
+		summarizeBy: sum
+		sourceColumn: forecast_mwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column forecast_error_mwh
+		dataType: double
+		lineageTag: 6ad7f434-b1c0-40f8-a160-4a2f3cc4e414
+		summarizeBy: sum
+		sourceColumn: forecast_error_mwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column abs_pct_error
+		dataType: double
+		lineageTag: e0ac4c9d-2a49-41a6-a59b-345229d66fc3
+		summarizeBy: sum
+		sourceColumn: abs_pct_error
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column hour_utc = HOUR(demanda_vs_pronostico[period_utc])
+		dataType: int64
+		formatString: 0
+		lineageTag: f04d7e9c-10cd-5c9c-8a1f-99003cbe64b9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition demanda_vs_pronostico = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Projects\data-pipeline-lab\data\demanda_vs_pronostico.parquet"), [Compression=null, LegacyColumnNameEncoding=false, MaxDepth=null])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
