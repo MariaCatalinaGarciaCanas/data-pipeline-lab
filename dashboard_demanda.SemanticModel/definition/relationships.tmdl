@@ -1,0 +1,10 @@
+relationship 45a57dcf-e4b4-4527-9b11-f5b15920baf2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: demanda_vs_pronostico.period_utc
+	toColumn: LocalDateTable_257ac535-9884-4919-84d8-d2779bd416bb.Date
+
+relationship 3f5a9f41-63e0-489a-8a85-bea6174c7d0d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: demanda_vs_pronostico.date_utc
+	toColumn: LocalDateTable_4d65f8ef-b8f4-4421-b236-3e6bb294fd5c.Date
+
